@@ -10,7 +10,7 @@
 | SAST | Semgrep | insecure code patterns (SQL injection, XSS) |
 | SCA | npm audit | known-vulnerable dependencies |
 | Container + IaC | Trivy | vulnerable base image, insecure Kubernetes manifest, SBOM |
-| DAST | OWASP ZAP baseline | issues in the running app (missing headers etc.) |
+| DAST | OWASP ZAP baseline | 3 alerts (1 medium, 2 low) plus 1 informational; no high |
 
 ---
 
