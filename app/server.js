@@ -7,7 +7,7 @@ const app = express();
 app.use(express.json());
 
 // WEAKNESS 1: secret committed to source (fake value, for the secrets scanner)
-const API_KEY = 'f3a9c1e7b2d84a6f9e0c5b7d1a3e8f42';
+const API_KEY = process.env.API_KEY;
 
 // Stub "database" so the demo has no native dependencies
 const db = { query: (sql) => ({ sql, rows: [] }) };
