@@ -12,6 +12,15 @@
 | Container + IaC | Trivy | vulnerable base image, insecure Kubernetes manifest, SBOM |
 | DAST | OWASP ZAP baseline | 3 alerts (1 medium, 2 low) plus 1 informational; no high |
 
+
+| Scan | Tool | Before | After |
+|---|---|---|---|
+| Secrets | gitleaks | 1 | 0 (old key ignored by fingerprint) |
+| SAST | Semgrep | 4 | 0 |
+| SCA | npm audit | 8 | 0 |
+| Container image | Trivy | 422 HIGH/CRITICAL | 42 |
+| Kubernetes manifest | Trivy config | 0 | 0 |
+| DAST | OWASP ZAP | 3 alerts + 1 info | [after `make dast`] |
 ---
 
 ## Before you start (read this)
