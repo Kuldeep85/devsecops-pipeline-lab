@@ -7,21 +7,21 @@ const app = express();
 app.use(express.json());
 
 // WEAKNESS 1: secret committed to source (fake value, for the secrets scanner)
-const API_KEY = 'f3a9c1e7b2d84a6f9e0c5b7d1a3e8f42';
+const API_KEY = process.env.API_KEY;
 
 // Stub "database" so the demo has no native dependencies
-const db = { query: (sql) => ({ sql, rows: [] }) };
+const db = { query: (sql, params) => ({ sql, params, rows: [] }) };
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // WEAKNESS 2: reflected XSS (user input written straight into HTML)
 app.get('/hello', (req, res) => {
-  res.send('<h1>Hello ' + req.query.name + '</h1>');
+  res.json({ message: 'Hello ' + String(req.query.name || 'guest') });
 });
 
 // WEAKNESS 3: SQL injection (query built by string concatenation)
 app.get('/user', (req, res) => {
-  const result = db.query("SELECT * FROM users WHERE name = '" + req.query.name + "'");
+  const result = db.query('SELECT * FROM users WHERE name = ?', [req.query.name]);
   res.json(result);
 });
 
