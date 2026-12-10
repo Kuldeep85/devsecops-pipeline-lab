@@ -10,7 +10,11 @@ app.use(express.json());
 const API_KEY = process.env.API_KEY;
 
 // Stub "database" so the demo has no native dependencies
-const db = { query: (sql) => ({ sql, rows: [] }) };
+const db = { query: (sql, params) => ({ sql, params, rows: [] }) };
+app.get('/user', (req, res) => {
+  const result = db.query('SELECT * FROM users WHERE name = ?', [req.query.name]);
+  res.json(result);
+});
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
