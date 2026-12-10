@@ -16,7 +16,7 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // WEAKNESS 2: reflected XSS (user input written straight into HTML)
 app.get('/hello', (req, res) => {
-  res.send('<h1>Hello ' + req.query.name + '</h1>');
+  res.json({ message: 'Hello ' + String(req.query.name || 'guest') });
 });
 
 // WEAKNESS 3: SQL injection (query built by string concatenation)
