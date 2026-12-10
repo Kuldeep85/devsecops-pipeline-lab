@@ -20,7 +20,7 @@
 | SCA | npm audit | 8 | 0 |
 | Container image | Trivy | 422 HIGH/CRITICAL | 42 |
 | Kubernetes manifest | Trivy config | 0 | 0 |
-| DAST | OWASP ZAP | 3 alerts + 1 info | [after `make dast`] |
+| DAST | OWASP ZAP | 3 alerts + 1 info | 3 alerts + 1 info (unchanged: headers, planned fix: helmet) |
 ---
 
 ## Before you start (read this)
