@@ -11,10 +11,6 @@ const API_KEY = process.env.API_KEY;
 
 // Stub "database" so the demo has no native dependencies
 const db = { query: (sql, params) => ({ sql, params, rows: [] }) };
-app.get('/user', (req, res) => {
-  const result = db.query('SELECT * FROM users WHERE name = ?', [req.query.name]);
-  res.json(result);
-});
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -25,7 +21,7 @@ app.get('/hello', (req, res) => {
 
 // WEAKNESS 3: SQL injection (query built by string concatenation)
 app.get('/user', (req, res) => {
-  const result = db.query("SELECT * FROM users WHERE name = '" + req.query.name + "'");
+  const result = db.query('SELECT * FROM users WHERE name = ?', [req.query.name]);
   res.json(result);
 });
 
