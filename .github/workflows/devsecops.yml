@@ -31,7 +31,7 @@ jobs:
       - run: bash scripts/scan-sast.sh
         name: 2 - SAST (Semgrep)
         if: success() || failure()
-      - run: bash scripts/scan-sca.sh
+      - run: ENFORCE=true bash scripts/scan-sca.sh
         name: 3 - SCA (npm audit)
         if: success() || failure()
       - run: bash scripts/scan-container.sh
