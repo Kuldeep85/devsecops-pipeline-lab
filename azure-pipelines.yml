@@ -49,7 +49,7 @@ stages:
             displayName: '2 - SAST (Semgrep)'
             condition: succeededOrFailed()
 
-          - script: bash scripts/scan-sca.sh
+          - script: ENFORCE=true bash scripts/scan-sca.sh
             displayName: '3 - SCA (npm audit)'
             condition: succeededOrFailed()
 
